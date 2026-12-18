@@ -1,0 +1,278 @@
+{
+  "source": "OptiSigns Help Center",
+  "locale": "fr",
+  "generated_at": "2026-12-18T12:03:55.945198+00:00",
+  "article_count": 30,
+  "articles": [
+    {
+      "id": "4414553099667",
+      "locale": "fr",
+      "title": "GraphQL API Tutorial: Pair and Assign Content to Screen",
+      "url": "https://support.optisigns.com/hc/fr/articles/4414553099667-GraphQL-API-Tutorial-Pair-and-Assign-Content-to-Screen",
+      "updated_at": "2025-09-04T18:52:29Z",
+      "filename": "graphql-api-tutorial-pair-and-assign-content-to-screen-4414553099667.md",
+      "sha256": "7c97378334ac01d9bfed8bf5552569ad2010c984432e1dfdf1bafadd8ce45029"
+    },
+    {
+      "id": "8099928867475",
+      "locale": "fr",
+      "title": "How to get the MAC Address on your media player",
+      "url": "https://support.optisigns.com/hc/fr/articles/8099928867475-How-to-get-the-MAC-Address-on-your-media-player",
+      "updated_at": "2025-08-29T20:28:12Z",
+      "filename": "how-to-get-the-mac-address-on-your-media-player-8099928867475.md",
+      "sha256": "8fe11cd9167dc1466037fa75fd2b2cdf81fbdb535dc117a59cbed8adba1116fb"
+    },
+    {
+      "id": "4404827608467",
+      "locale": "fr",
+      "title": "Comment \"désépingler\" l'application OptiSigns sur votre lecteur Android Stick géré",
+      "url": "https://support.optisigns.com/hc/fr/articles/4404827608467-Comment-d%C3%A9s%C3%A9pingler-l-application-OptiSigns-sur-votre-lecteur-Android-Stick-g%C3%A9r%C3%A9",
+      "updated_at": "2026-09-10T09:46:40Z",
+      "filename": "comment-desepingler-l-application-optisigns-sur-votre-lecteur-android-stick-gere-4404827608467.md",
+      "sha256": "42386c069d3a1f104660555096f6487b53cd24a1e254839d3f65428e1dfe1323"
+    },
+    {
+      "id": "4404608957075",
+      "locale": "fr",
+      "title": "Comment supprimer votre compte OptiSigns",
+      "url": "https://support.optisigns.com/hc/fr/articles/4404608957075-Comment-supprimer-votre-compte-OptiSigns",
+      "updated_at": "2026-11-19T20:11:25Z",
+      "filename": "comment-supprimer-votre-compte-optisigns-4404608957075.md",
+      "sha256": "0cbad885832c121743e7f7a5d70fc51d2e7421c53698e97679c9ec38a2bdb983"
+    },
+    {
+      "id": "4403332894867",
+      "locale": "fr",
+      "title": "How to set up Audit Log for your account",
+      "url": "https://support.optisigns.com/hc/fr/articles/4403332894867-How-to-set-up-Audit-Log-for-your-account",
+      "updated_at": "2025-08-29T21:09:51Z",
+      "filename": "how-to-set-up-audit-log-for-your-account-4403332894867.md",
+      "sha256": "a5b0ba774ce8680e99aebddfdb37f05caf95f9a65475bf64bcc1f512f33c110c"
+    },
+    {
+      "id": "4403015887763",
+      "locale": "fr",
+      "title": "Moderate your social media feeds",
+      "url": "https://support.optisigns.com/hc/fr/articles/4403015887763-Moderate-your-social-media-feeds",
+      "updated_at": "2025-09-02T19:14:49Z",
+      "filename": "moderate-your-social-media-feeds-4403015887763.md",
+      "sha256": "7925af0aa384967a858d0df6462e29c0fe98f2d8e84e7dd27c0ca09aa65c4fed"
+    },
+    {
+      "id": "42830652820115",
+      "locale": "fr",
+      "title": "Your Templates",
+      "url": "https://support.optisigns.com/hc/fr/articles/42830652820115-Your-Templates",
+      "updated_at": "2025-09-04T20:01:47Z",
+      "filename": "your-templates-42830652820115.md",
+      "sha256": "be843a3f26f22a1b6221cc7b07056accf0d4de3b0641432e129cbb4eef5aa4d7"
+    },
+    {
+      "id": "360061576673",
+      "locale": "fr",
+      "title": "Advanced: Enforce SSO login for your account",
+      "url": "https://support.optisigns.com/hc/fr/articles/360061576673-Advanced-Enforce-SSO-login-for-your-account",
+      "updated_at": "2025-09-02T20:13:29Z",
+      "filename": "advanced-enforce-sso-login-for-your-account-360061576673.md",
+      "sha256": "7f3f3c4b5bd9a2e7cfa4acdb4fe2140e03b758ae8cf252072685837047f98b14"
+    },
+    {
+      "id": "360056655633",
+      "locale": "fr",
+      "title": "How to Change Time Zone on Your Raspberry Pi device",
+      "url": "https://support.optisigns.com/hc/fr/articles/360056655633-How-to-Change-Time-Zone-on-Your-Raspberry-Pi-device",
+      "updated_at": "2025-09-04T15:34:50Z",
+      "filename": "how-to-change-time-zone-on-your-raspberry-pi-device-360056655633.md",
+      "sha256": "1ffb204cc11dabab1e4ddb1431c7f47bf79908ad3417c49d324da1389f25b559"
+    },
+    {
+      "id": "360016990233",
+      "locale": "fr",
+      "title": "Multi-utilisateurs : Invitez les membres de votre équipe sur votre compte",
+      "url": "https://support.optisigns.com/hc/fr/articles/360016990233-Multi-utilisateurs-Invitez-les-membres-de-votre-%C3%A9quipe-sur-votre-compte",
+      "updated_at": "2025-09-04T17:58:26Z",
+      "filename": "multi-utilisateurs-invitez-les-membres-de-votre-equipe-sur-votre-compte-360016990233.md",
+      "sha256": "36e7362fee2d9510583924c64ae125350deed259495e30ecf155605f0e0e915c"
+    },
+    {
+      "id": "360016375153",
+      "locale": "fr",
+      "title": "Assigner du contenu à vos écrans",
+      "url": "https://support.optisigns.com/hc/fr/articles/360016375153-Assigner-du-contenu-%C3%A0-vos-%C3%A9crans",
+      "updated_at": "2026-09-18T08:49:39Z",
+      "filename": "assigner-du-contenu-a-vos-ecrans-360016375153.md",
+      "sha256": "457e9866fa6e066d361377d14f91583941fb01660298874567b4e693b0872a18"
+    },
+    {
+      "id": "29232460955539",
+      "locale": "fr",
+      "title": "How to Create an Attract Screen for Your Kiosk",
+      "url": "https://support.optisigns.com/hc/fr/articles/29232460955539-How-to-Create-an-Attract-Screen-for-Your-Kiosk",
+      "updated_at": "2025-09-04T13:59:14Z",
+      "filename": "how-to-create-an-attract-screen-for-your-kiosk-29232460955539.md",
+      "sha256": "7f66d59d44fb4d75f247cf4a9997d0adb4e0ab1176055e3990c6d81e8297aeb8"
+    },
+    {
+      "id": "28295074995859",
+      "locale": "fr",
+      "title": "How to Manage and Edit Your Playlist Settings",
+      "url": "https://support.optisigns.com/hc/fr/articles/28295074995859-How-to-Manage-and-Edit-Your-Playlist-Settings",
+      "updated_at": "2025-09-04T20:30:26Z",
+      "filename": "how-to-manage-and-edit-your-playlist-settings-28295074995859.md",
+      "sha256": "e637af555920ff5e5d6540f3358478f5fe0b6ea34308ce542c5cd8fe7be63d71"
+    },
+    {
+      "id": "20750060900883",
+      "locale": "fr",
+      "title": "Votre page Facebook n'apparaît pas dans la liste déroulante",
+      "url": "https://support.optisigns.com/hc/fr/articles/20750060900883-Votre-page-Facebook-n-appara%C3%AEt-pas-dans-la-liste-d%C3%A9roulante",
+      "updated_at": "2026-09-10T09:50:11Z",
+      "filename": "votre-page-facebook-n-apparait-pas-dans-la-liste-deroulante-20750060900883.md",
+      "sha256": "8cb20fc1829ae672d435ae7436c9fb5577a42541249d04b5d094133ae58f6557"
+    },
+    {
+      "id": "18381542133779",
+      "locale": "fr",
+      "title": "Comment configurer l'authentification multi-facteurs avec votre compte OptiSigns.",
+      "url": "https://support.optisigns.com/hc/fr/articles/18381542133779-Comment-configurer-l-authentification-multi-facteurs-avec-votre-compte-OptiSigns",
+      "updated_at": "2025-09-04T16:19:46Z",
+      "filename": "comment-configurer-l-authentification-multi-facteurs-avec-votre-compte-optisigns-18381542133779.md",
+      "sha256": "65fbfa468554d4e6726a61f1fc99b749d6d67fe3aa61cbde683a77d8db337c1f"
+    },
+    {
+      "id": "15268811715347",
+      "locale": "fr",
+      "title": "Impossible de trouver l'application OptiSigns sur votre Smart TV Samsung",
+      "url": "https://support.optisigns.com/hc/fr/articles/15268811715347-Impossible-de-trouver-l-application-OptiSigns-sur-votre-Smart-TV-Samsung",
+      "updated_at": "2025-09-04T15:52:01Z",
+      "filename": "impossible-de-trouver-l-application-optisigns-sur-votre-smart-tv-samsung-15268811715347.md",
+      "sha256": "d7992814c083088a1a3a3d360706e89910bcf79ff9134871f225fef0b5c26ff5"
+    },
+    {
+      "id": "1500009937122",
+      "locale": "fr",
+      "title": "Resolve Autostart issues on your Android TV devices",
+      "url": "https://support.optisigns.com/hc/fr/articles/1500009937122-Resolve-Autostart-issues-on-your-Android-TV-devices",
+      "updated_at": "2025-08-29T18:50:06Z",
+      "filename": "resolve-autostart-issues-on-your-android-tv-devices-1500009937122.md",
+      "sha256": "8cbbefe2987633aaa87db079e61b94cd7dcdb395307767f0186cc916bc6c6fba"
+    },
+    {
+      "id": "1500008008981",
+      "locale": "fr",
+      "title": "Comment activer SSH sur votre Raspberry Pi",
+      "url": "https://support.optisigns.com/hc/fr/articles/1500008008981-Comment-activer-SSH-sur-votre-Raspberry-Pi",
+      "updated_at": "2025-09-04T15:35:46Z",
+      "filename": "comment-activer-ssh-sur-votre-raspberry-pi-1500008008981.md",
+      "sha256": "44a8cd18c32b226d77c9d060226fa8e6b93b485c0205244872344526adb964f8"
+    },
+    {
+      "id": "12947300131731",
+      "locale": "fr",
+      "title": "Afficher/Masquer l'état de téléchargement sur votre Lecteur",
+      "url": "https://support.optisigns.com/hc/fr/articles/12947300131731-Afficher-Masquer-l-%C3%A9tat-de-t%C3%A9l%C3%A9chargement-sur-votre-Lecteur",
+      "updated_at": "2026-09-08T08:52:59Z",
+      "filename": "afficher-masquer-l-etat-de-telechargement-sur-votre-lecteur-12947300131731.md",
+      "sha256": "36295437d5a2a12c75dd7980de4cddf65cd87b3b5eebade206e4c7ed898f8499"
+    },
+    {
+      "id": "10159088954387",
+      "locale": "fr",
+      "title": "Comment diffuser la TV en direct sur vos écrans avec OptiSigns",
+      "url": "https://support.optisigns.com/hc/fr/articles/10159088954387-Comment-diffuser-la-TV-en-direct-sur-vos-%C3%A9crans-avec-OptiSigns",
+      "updated_at": "2026-09-17T05:00:53Z",
+      "filename": "comment-diffuser-la-tv-en-direct-sur-vos-ecrans-avec-optisigns-10159088954387.md",
+      "sha256": "cdef00e933f33122a5f7a711bbd557107ada9629d5d50a79776ccec3e9897b1b"
+    },
+    {
+      "id": "7592123111699",
+      "locale": "fr",
+      "title": "Host your HTML/JS or Create your own Web App with Hosted Website",
+      "url": "https://support.optisigns.com/hc/fr/articles/7592123111699-Host-your-HTML-JS-or-Create-your-own-Web-App-with-Hosted-Website",
+      "updated_at": "2025-08-29T20:54:14Z",
+      "filename": "host-your-html-js-or-create-your-own-web-app-with-hosted-website-7592123111699.md",
+      "sha256": "ce350f6d807e46daac542695c23fb6d10017e683ab5decb4cf0644c7a32b0cc1"
+    },
+    {
+      "id": "8369526604435",
+      "locale": "fr",
+      "title": "How to use the Video Stream app",
+      "url": "https://support.optisigns.com/hc/fr/articles/8369526604435-How-to-use-the-Video-Stream-app",
+      "updated_at": "2025-09-04T15:17:10Z",
+      "filename": "how-to-use-the-video-stream-app-8369526604435.md",
+      "sha256": "4d12d278d203d3ec0081bad6f8a36eb536ddc113e07a281970348b97763ebbc2"
+    },
+    {
+      "id": "6091289267475",
+      "locale": "fr",
+      "title": "How to use Matterport App",
+      "url": "https://support.optisigns.com/hc/fr/articles/6091289267475-How-to-use-Matterport-App",
+      "updated_at": "2025-08-29T21:49:51Z",
+      "filename": "how-to-use-matterport-app-6091289267475.md",
+      "sha256": "9ebd708495ed10929a45d2722731aa63e763c45c5c8e59dc91ead995241508d4"
+    },
+    {
+      "id": "4472060158355",
+      "locale": "fr",
+      "title": "Comment obtenir la liste des playlists dans lesquelles un élément est utilisé",
+      "url": "https://support.optisigns.com/hc/fr/articles/4472060158355-Comment-obtenir-la-liste-des-playlists-dans-lesquelles-un-%C3%A9l%C3%A9ment-est-utilis%C3%A9",
+      "updated_at": "2026-09-04T11:19:07Z",
+      "filename": "comment-obtenir-la-liste-des-playlists-dans-lesquelles-un-element-est-utilise-4472060158355.md",
+      "sha256": "896deb39b681e745c171aca1f2ed3f15954a7d231e68c0b602e01fb7137c49cd"
+    },
+    {
+      "id": "4408052029587",
+      "locale": "fr",
+      "title": "How to Use Weather Apps Based on Device Location",
+      "url": "https://support.optisigns.com/hc/fr/articles/4408052029587-How-to-Use-Weather-Apps-Based-on-Device-Location",
+      "updated_at": "2025-09-04T14:07:38Z",
+      "filename": "how-to-use-weather-apps-based-on-device-location-4408052029587.md",
+      "sha256": "84572f7e0dc8dc0323bc3542ce638ba866f173d8d74c4ab9ac418d4797caf166"
+    },
+    {
+      "id": "360063693093",
+      "locale": "fr",
+      "title": "How to use Approval Workflow feature",
+      "url": "https://support.optisigns.com/hc/fr/articles/360063693093-How-to-use-Approval-Workflow-feature",
+      "updated_at": "2025-08-29T18:44:59Z",
+      "filename": "how-to-use-approval-workflow-feature-360063693093.md",
+      "sha256": "00f35d4fac4e581aef15fb31785f4f6e624bf10ecb5b76f35812f661d36ad966"
+    },
+    {
+      "id": "360060919453",
+      "locale": "fr",
+      "title": "How to put ZenDesk Dashboard on your signs",
+      "url": "https://support.optisigns.com/hc/fr/articles/360060919453-How-to-put-ZenDesk-Dashboard-on-your-signs",
+      "updated_at": "2025-09-02T18:18:21Z",
+      "filename": "how-to-put-zendesk-dashboard-on-your-signs-360060919453.md",
+      "sha256": "dc1958df1676b6799bf771253979c02f15ca2ec2b74663b98ddb9227d7e7fcbc"
+    },
+    {
+      "id": "360059386254",
+      "locale": "fr",
+      "title": "How to use YouTube Playlist with OptiSigns",
+      "url": "https://support.optisigns.com/hc/fr/articles/360059386254-How-to-use-YouTube-Playlist-with-OptiSigns",
+      "updated_at": "2025-08-29T21:11:17Z",
+      "filename": "how-to-use-youtube-playlist-with-optisigns-360059386254.md",
+      "sha256": "c5a27096481fc5bcf118a6c544d467237cf453d276df49c6039fde5063cac253"
+    },
+    {
+      "id": "360050855313",
+      "locale": "fr",
+      "title": "Comment lier un compte Instagram Business ou Créateur à un compte Facebook",
+      "url": "https://support.optisigns.com/hc/fr/articles/360050855313-Comment-lier-un-compte-Instagram-Business-ou-Cr%C3%A9ateur-%C3%A0-un-compte-Facebook",
+      "updated_at": "2025-08-28T18:43:38Z",
+      "filename": "comment-lier-un-compte-instagram-business-ou-createur-a-un-compte-facebook-360050855313.md",
+      "sha256": "2cf4b0217c3ee5af7fca968f192f8a04eb0f56f0475a32d39bfb9d12c2cd1708"
+    },
+    {
+      "id": "360049159814",
+      "locale": "fr",
+      "title": "How to use Walls.io App",
+      "url": "https://support.optisigns.com/hc/fr/articles/360049159814-How-to-use-Walls-io-App",
+      "updated_at": "2025-09-04T20:15:21Z",
+      "filename": "how-to-use-walls-io-app-360049159814.md",
+      "sha256": "02f0ec6ffcf1eb7cbce8fe1ff6892a18d7cf0b01116eed0982735662877c0856"
+    }
+  ]
+}
