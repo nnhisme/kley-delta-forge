@@ -1,0 +1,11 @@
+OPTIBOT - STAGE 2 SOURCE
+
+This archive contains the Stage-1 Python source plus the new Stage-2 OpenAI Vector Store / RAG implementation.
+
+IMPORTANT:
+- The 30 Markdown articles in your GitHub repository's data/articles/ folder are your Stage-1 output and are not replaced by this archive.
+- Download/clone https://github.com/nnhisme/OptiBot, then extract this archive into that repository folder and allow files to be overwritten.
+- Keep data/articles/ and manifest.json from your existing repository.
+- Do not copy a real .env file into Git. Create .env from .env.sample and add your OpenAI API key locally.
+
+Read docs/STAGE2_SETUP.md for the exact setup, upload, RAG test, Playground screenshot, and troubleshooting steps.

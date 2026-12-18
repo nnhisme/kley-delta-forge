@@ -1,37 +1,41 @@
-# OptiBot Take-Home — Stage 1: Scrape to Markdown
+# OptiBot Take-Home
 
-Fetches published articles from the OptiSigns Zendesk Help Center API and exports each article as clean Markdown. It preserves headings, code blocks, image/link URLs (including relative links), and writes an `Article URL:` line for later RAG citation.
+A Python implementation of the OptiSigns support knowledge pipeline: Stage 1 scrapes Help Center articles into Markdown; Stage 2 uploads those Markdown documents to an OpenAI Vector Store and answers questions with hosted File Search.
 
 ## Setup
 
-```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+Copy-Item .env.sample .env
 ```
 
-## Run
+Add `OPENAI_API_KEY` to `.env`. Never commit the real key. The default model is `gpt-6.2-sol`; change `OPENAI_MODEL` if your Project uses a different supported model.
 
-```bash
+## Stage 1 — Scrape to Markdown
+
+```powershell
 python scrape.py
 ```
 
-Default source: `https://support.optisigns.com/hc/fr` (locale `fr`). Default output: `data/articles/`. The script targets 30 non-empty published articles and writes a `manifest.json` with article IDs, URLs, update timestamps and SHA-256 hashes.
+Default source: `https://support.optisigns.com/hc/fr`; output: `data/articles/`. The scraper targets at least 30 published non-empty articles and writes a `manifest.json` with source URLs and SHA-256 hashes.
 
-Options:
+## Stage 2 — Vector Store and RAG
 
-```bash
-python scrape.py --locale fr --limit 50 --output-dir data/articles
-python scrape.py --help
+```powershell
+python scripts/upload_to_vector_store.py
+python ask.py --question "How do I add a YouTube video?"
 ```
 
-If the public endpoint requires authentication, copy `.env.sample` to `.env` and set `ZENDESK_EMAIL` and `ZENDESK_API_TOKEN`. The script loads `.env` automatically. Never commit `.env` or API tokens.
+The uploader creates a Vector Store through the OpenAI API, uploads heading-aware Markdown chunks, waits for indexing, and logs article/chunk/file counts. The Vector Store ID is saved under `.state/`; set `OPENAI_VECTOR_STORE_ID` in `.env` when configuring File Search in the OpenAI Responses Playground.
+
+The exact required OptiBot system prompt is in `src/optibot_ai/prompts.py`. The assistant uses Responses API + File Search; the legacy Assistants API was shut down on 2026-08-26.
 
 ## Tests
 
-```bash
+```powershell
 python -m unittest discover -s tests -v
 ```
 
-The script uses Zendesk's public Help Center Articles API (`/api/v2/help_center/{locale}/articles.json`) with pagination. If fewer than 30 published articles are available for the selected locale, it reports failure rather than silently mixing languages.
+See [`docs/STAGE2_SETUP.md`](docs/STAGE2_SETUP.md) for upload details, Playground validation, screenshot instructions, chunking strategy, and troubleshooting.
