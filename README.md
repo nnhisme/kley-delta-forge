@@ -1,41 +1,77 @@
-# OptiBot Take-Home
+# Kley Delta Forge
 
-A Python implementation of the OptiSigns support knowledge pipeline: Stage 1 scrapes Help Center articles into Markdown; Stage 2 uploads those Markdown documents to an OpenAI Vector Store and answers questions with hosted File Search.
+A mini AI-powered customer support assistant built using OptiSigns Help Center articles.
+
+## Features
+
+- Scrapes Zendesk Help Center articles.
+- Converts articles into clean Markdown.
+- Uploads documents to OpenAI Vector Store.
+- Uses heading-aware chunking for RAG.
+- Detects new and updated articles using SHA-256.
+- Incrementally synchronizes changed articles.
+- Automatically runs daily ingestion using GitHub Actions.
+
+## Tech Stack
+
+Python, OpenAI API, Vector Store, Responses API, File Search, Zendesk API, Docker, GitHub Actions.
 
 ## Setup
 
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
+```bash
+python -m venv .venv
 pip install -r requirements.txt
-Copy-Item .env.sample .env
 ```
 
-Add `OPENAI_API_KEY` to `.env`. Never commit the real key. The default model is `gpt-6.2-sol`; change `OPENAI_MODEL` if your Project uses a different supported model.
+Create `.env` from `.env.sample` and configure your OpenAI API key and Vector Store ID.
 
-## Stage 1 — Scrape to Markdown
+## Run Locally
 
-```powershell
+Initial ingestion:
+
+```bash
 python scrape.py
+python scripts/upload_to_vector_store.py
 ```
 
-Default source: `https://support.optisigns.com/hc/fr`; output: `data/articles/`. The scraper targets at least 30 published non-empty articles and writes a `manifest.json` with source URLs and SHA-256 hashes.
+Daily synchronization:
 
-## Stage 2 — Vector Store and RAG
+```bash
+python main.py
+```
 
-```powershell
-python scripts/upload_to_vector_store.py
+Ask Kley Delta Forge:
+
+```bash
 python ask.py --question "How do I add a YouTube video?"
 ```
 
-The uploader creates a Vector Store through the OpenAI API, uploads heading-aware Markdown chunks, waits for indexing, and logs article/chunk/file counts. The Vector Store ID is saved under `.state/`; set `OPENAI_VECTOR_STORE_ID` in `.env` when configuring File Search in the OpenAI Responses Playground.
+## Chunking Strategy
 
-The exact required OptiBot system prompt is in `src/optibot_ai/prompts.py`. The assistant uses Responses API + File Search; the legacy Assistants API was shut down on 2026-08-26.
+Articles are split using heading-aware chunking.
 
-## Tests
+Each local chunk is limited to 600 tokens with 80-token overlap. OpenAI File Search uses an 800-token server-side chunking limit with no overlap.
 
-```powershell
-python -m unittest discover -s tests -v
-```
+## Daily Job
 
-See [`docs/STAGE2_SETUP.md`](docs/STAGE2_SETUP.md) for upload details, Playground validation, screenshot instructions, chunking strategy, and troubleshooting.
+**Platform:** GitHub Actions
+
+**Workflow:** Kley Delta Forge Daily Ingestion
+
+**Schedule:** Daily at 02:17 (Asia/Ho_Chi_Minh).
+
+The daily job:
+
+- Scrapes the Help Center for new and updated articles.
+- Detects content changes using SHA-256 hashes.
+- Uploads only new or modified articles.
+- Persists ingestion state between executions.
+- Generates execution logs and downloadable artifacts.
+
+[View GitHub Actions Workflow](https://github.com/nnhisme/kley-delta-forge/blob/main/.github/workflows/daily-ingestion.yml)
+
+[View Workflow Runs](https://github.com/nnhisme/kley-delta-forge/actions/workflows/daily-ingestion.yml)
+
+## Assistant Screenshot
+
+![Kley Delta Forge Assistant](docs/images/assistant-answer.png)
