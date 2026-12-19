@@ -1,0 +1,137 @@
+name: OptiBot Daily Ingestion
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+      timezone: "Asia/Ho_Chi_Minh"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: optibot-daily-ingestion
+  cancel-in-progress: false
+
+jobs:
+  daily-ingestion:
+    name: Scrape and Incremental Upload
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_VECTOR_STORE_ID: ${{ vars.OPENAI_VECTOR_STORE_ID }}
+
+      HELP_CENTER_URL: "https://support.optisigns.com/hc/fr"
+      ZENDESK_LOCALE: "fr"
+      ZENDESK_PER_PAGE: "100"
+      SCRAPE_MIN_ARTICLES: "30"
+
+      OPTIBOT_STATE_DIR: "/data"
+      LOG_LEVEL: "INFO"
+
+      # Optional Zendesk credentials:
+      ZENDESK_EMAIL: ${{ secrets.ZENDESK_EMAIL }}
+      ZENDESK_API_TOKEN: ${{ secrets.ZENDESK_API_TOKEN }}
+
+    steps:
+      # 1. Checkout source code
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      # 2. Restore previous ingestion state
+      - name: Restore persistent state
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p .state
+
+          git fetch origin \
+            refs/heads/optibot-state:refs/remotes/origin/optibot-state
+
+          git archive origin/optibot-state .state | tar -x
+
+          echo "Previous ingestion state restored."
+
+          test -s .state/daily_ingestion.json
+
+      # 3. Build Docker image
+      - name: Build Docker image
+        run: |
+          docker build --pull -t optibot-daily-job .
+
+      # 4. Execute daily ingestion
+      - name: Run OptiBot daily job
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p logs
+
+          docker run --rm \
+            -e OPENAI_API_KEY \
+            -e OPENAI_VECTOR_STORE_ID \
+            -e HELP_CENTER_URL \
+            -e ZENDESK_LOCALE \
+            -e ZENDESK_PER_PAGE \
+            -e SCRAPE_MIN_ARTICLES \
+            -e ZENDESK_EMAIL \
+            -e ZENDESK_API_TOKEN \
+            -e OPTIBOT_STATE_DIR \
+            -e LOG_LEVEL \
+            -v "$GITHUB_WORKSPACE/.state:/data" \
+            optibot-daily-job \
+            2>&1 | tee logs/daily-ingestion.log
+
+      # 5. Upload execution logs
+      - name: Upload execution logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: optibot-daily-logs-${{ github.run_id }}
+          path: logs/daily-ingestion.log
+          if-no-files-found: warn
+          retention-days: 90
+
+      # 6. Persist the latest state
+      - name: Save persistent state
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          git fetch origin \
+            refs/heads/optibot-state:refs/remotes/origin/optibot-state
+
+          git worktree add --detach \
+            "$RUNNER_TEMP/optibot-state" \
+            origin/optibot-state
+
+          mkdir -p "$RUNNER_TEMP/optibot-state/.state"
+
+          cp -a .state/. \
+            "$RUNNER_TEMP/optibot-state/.state/"
+
+          git -C "$RUNNER_TEMP/optibot-state" config \
+            user.name "github-actions[bot]"
+
+          git -C "$RUNNER_TEMP/optibot-state" config \
+            user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git -C "$RUNNER_TEMP/optibot-state" add -A .state
+
+          if ! git -C "$RUNNER_TEMP/optibot-state" diff --cached --quiet; then
+            git -C "$RUNNER_TEMP/optibot-state" commit \
+              -m "chore: update daily ingestion checkpoint"
+
+            git -C "$RUNNER_TEMP/optibot-state" push \
+              origin HEAD:refs/heads/optibot-state
+          else
+            echo "No state changes."
+          fi
