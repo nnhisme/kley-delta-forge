@@ -27,7 +27,10 @@ class Settings:
 
 def get_settings() -> Settings:
     """Load application settings from environment variables / .env."""
-    api_key = os.getenv("OPENAI_API_KEY", "").strip()
+    api_key = (
+    os.getenv("OPENAI_API_KEY", "").strip()
+    or os.getenv("API_KEY", "").strip()
+    )
     if not api_key:
         raise ValueError(
             "OPENAI_API_KEY is missing. Copy .env.sample to .env and add your API key."

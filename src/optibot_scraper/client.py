@@ -70,67 +70,98 @@ class ZendeskHelpCenterClient:
         if email and api_token:
             self.session.auth = (f"{email}/token", api_token)
 
-    def iter_articles(self, limit: int = 30) -> Iterator[dict[str, Any]]:
-        """Yield published articles for the selected locale until limit/exhaustion."""
-        if limit < 1:
+    
+    def iter_articles(
+        self,
+        limit: int | None = 30,
+    ) -> Iterator[dict[str, Any]]:
+        """Yield published articles for the selected locale.
+
+        Set limit=None to fetch all published articles.
+        """
+        if limit is not None and limit < 1:
             raise ValueError("limit must be greater than zero")
 
         next_url = (
             f"{self.origin}/api/v2/help_center/{self.locale}/articles.json"
             f"?per_page={self.per_page}&sort_by=updated_at&sort_order=desc"
         )
+
         seen_ids: set[int] = set()
         yielded = 0
 
-        while next_url and yielded < limit:
+        while next_url and (limit is None or yielded < limit):
             self._validate_next_url(next_url)
+
             try:
-                response = self.session.get(next_url, timeout=self.timeout)
+                response = self.session.get(
+                    next_url,
+                    timeout=self.timeout,
+                )
                 response.raise_for_status()
+
             except requests.RequestException as exc:
-                raise ZendeskAPIError(f"Could not fetch Zendesk articles: {exc}") from exc
+                raise ZendeskAPIError(
+                    f"Could not fetch Zendesk articles: {exc}"
+                ) from exc
 
             try:
                 payload = response.json()
+
             except ValueError as exc:
                 raise ZendeskAPIError(
-                    f"Zendesk API did not return JSON (HTTP {response.status_code})."
+                    f"Zendesk API did not return JSON "
+                    f"(HTTP {response.status_code})."
                 ) from exc
 
             articles = payload.get("articles", [])
+
             if not isinstance(articles, list):
-                raise ZendeskAPIError("Unexpected API response: 'articles' is not a list.")
+                raise ZendeskAPIError(
+                    "Unexpected API response: 'articles' is not a list."
+                )
 
             for article in articles:
                 if not isinstance(article, dict):
                     continue
+
                 article_id = article.get("id")
+
                 if not article_id:
                     continue
 
                 try:
                     normalized_id = int(article_id)
+
                 except (TypeError, ValueError):
                     continue
+
                 if normalized_id in seen_ids:
                     continue
 
-                article_locale = str(article.get("locale") or self.locale).lower()
+                article_locale = str(
+                    article.get("locale") or self.locale
+                ).lower()
+
                 if article_locale != self.locale:
                     continue
+
                 if article.get("draft") is True:
                     continue
 
                 seen_ids.add(normalized_id)
+
                 yield article
                 yielded += 1
-                if yielded >= limit:
+
+                if limit is not None and yielded >= limit:
                     break
 
             next_url = payload.get("next_page")
+
             if not next_url:
-                # Newer Zendesk responses may expose cursor pagination links.
                 next_url = (payload.get("links") or {}).get("next")
+
 
     def _validate_next_url(self, url: str) -> None:
         """Do not follow pagination URLs that unexpectedly leave the Help Center host."""

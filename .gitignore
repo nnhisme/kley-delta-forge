@@ -8,3 +8,7 @@ __pycache__/
 .state/
 *.log
 logs/
+
+# Generated scraped articles
+data/articles/*
+!data/articles/.gitkeep
